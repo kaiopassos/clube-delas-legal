@@ -1,0 +1,352 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Privacidade do Clube D'Elas</title>
+<style>
+/* Layout: documento de leitura de uma coluna, com uma barra de atalhos no
+   topo e cartões discretos só onde há uma lista de itens (dados, direitos). */
+:root{
+  --bg:#fbf5f7;
+  --surface:#ffffff;
+  --ink:#2a1e27;
+  --ink-soft:#6b5a66;
+  --line:#ecdfe6;
+  --accent:#c21a63;
+  --accent-soft:#f4dbe7;
+  --accent-ink:#7a0f3f;
+  --focus:#8a2359;
+  --radius:14px;
+  --font-display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --font-body:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1319;
+    --surface:#261a21;
+    --ink:#f3e6ec;
+    --ink-soft:#c3a9b6;
+    --line:#3c2a34;
+    --accent:#ef5c99;
+    --accent-soft:#3a2130;
+    --accent-ink:#ffb3cf;
+    --focus:#ef5c99;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1319;
+  --surface:#261a21;
+  --ink:#f3e6ec;
+  --ink-soft:#c3a9b6;
+  --line:#3c2a34;
+  --accent:#ef5c99;
+  --accent-soft:#3a2130;
+  --accent-ink:#ffb3cf;
+  --focus:#ef5c99;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+a{color:var(--accent-ink)}
+a:focus-visible, button:focus-visible, summary:focus-visible{
+  outline:2px solid var(--focus); outline-offset:3px; border-radius:4px;
+}
+
+.wrap{max-width:720px;margin:0 auto;padding-block:2.5rem 5rem}
+
+header.top{padding-block:.5rem 2rem;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem}
+.mark .glyph{
+  width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.15rem;flex:none;
+}
+.mark span{font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+
+h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1.9rem, 5vw, 2.6rem);
+  line-height:1.15;
+  margin:0 0 .5rem;
+  text-wrap:balance;
+}
+.lede{color:var(--ink-soft);font-size:1.05rem;max-width:46ch;margin:0 0 1.5rem}
+.meta{font-size:.85rem;color:var(--ink-soft)}
+
+nav.jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+nav.jump a{
+  font-size:.92rem;font-weight:600;text-decoration:none;
+  border:1px solid var(--line);background:var(--surface);
+  padding:.5rem .9rem;border-radius:999px;color:var(--ink);
+  transition:border-color .15s, color .15s;
+}
+nav.jump a:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+section{padding-block:3rem;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+section > .eyebrow{
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent-ink);margin:0 0 .6rem;
+}
+h2{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(1.4rem, 3.4vw, 1.8rem);
+  margin:0 0 1rem;text-wrap:balance;
+}
+h3{
+  font-family:var(--font-body);font-weight:700;
+  font-size:1.05rem;margin:2rem 0 .75rem;
+}
+p{margin:0 0 1rem;max-width:62ch}
+p.tight{margin-bottom:.5rem}
+ul, ol{margin:0 0 1rem;padding-left:1.2rem;max-width:62ch}
+li{margin-bottom:.45rem}
+strong{font-weight:700}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.25rem 1.4rem;margin:1.25rem 0;
+}
+.card h3{margin-top:0}
+
+.data-grid{display:grid;gap:.9rem;margin:1.5rem 0}
+.data-item{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem 1.2rem;
+  display:grid;grid-template-columns:minmax(0,9rem) 1fr;gap:.25rem 1rem;
+  min-width:0;
+}
+.data-item dt{font-weight:700;font-size:.95rem}
+.data-item dd{margin:0;color:var(--ink-soft);font-size:.95rem;min-width:0}
+@media (max-width:520px){
+  .data-item{grid-template-columns:1fr}
+  .data-item dt{margin-bottom:.1rem}
+}
+
+.steps{counter-reset:step;list-style:none;padding:0;margin:1.25rem 0}
+.steps li{
+  counter-increment:step;position:relative;padding-left:2.6rem;
+  margin-bottom:1.1rem;max-width:58ch;
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:0;top:-.05rem;
+  width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.9rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.contact{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;
+  background:var(--accent-soft);border-radius:var(--radius);
+  padding:1.1rem 1.3rem;margin:1.25rem 0;
+}
+.contact .label{font-size:.85rem;color:var(--ink-soft);display:block}
+.contact .value{
+  font-family:var(--font-mono);font-size:1.05rem;font-weight:600;
+  color:var(--accent-ink);word-break:break-word;
+}
+button.copy{
+  border:1px solid var(--accent);background:transparent;color:var(--accent-ink);
+  font-family:var(--font-body);font-weight:600;font-size:.88rem;
+  padding:.45rem .9rem;border-radius:999px;cursor:pointer;
+  transition:background .15s;
+}
+button.copy:hover{background:var(--accent-soft)}
+button.copy[data-copied="true"]{border-color:var(--ink-soft);color:var(--ink-soft)}
+
+.table-wrap{overflow-x:auto;margin:1.25rem 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+th, td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-weight:600}
+
+footer{padding-top:2.5rem;color:var(--ink-soft);font-size:.88rem}
+footer a{color:inherit}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark"><span class="glyph">D</span><span>Clube de Leitura D'Elas</span></div>
+    <h1>Privacidade e sua conta</h1>
+    <p class="lede">Como tratamos os dados de quem participa do clube pelo aplicativo, e como excluir sua conta quando quiser.</p>
+    <p class="meta">Última atualização: 4 de dezembro de 2026</p>
+    <nav class="jump" aria-label="Seções desta página">
+      <a href="#privacidade">Política de privacidade</a>
+      <a href="#exclusao">Excluir conta e dados</a>
+      <a href="#diretrizes">Diretrizes da comunidade</a>
+      <a href="#contato">Fale conosco</a>
+    </nav>
+  </header>
+
+  <section id="privacidade">
+    <p class="eyebrow">Parte 1</p>
+    <h2>Política de privacidade</h2>
+    <p>Esta política vale para o aplicativo e o painel do <strong>Clube de Leitura D'Elas</strong>, usados para organizar os grupos de leitura, os encontros e as trocas entre as participantes. Escrevemos em linguagem direta, sem copiar um modelo pronto: cada item abaixo descreve exatamente o que o aplicativo faz.</p>
+
+    <h3>Quem trata os seus dados</h3>
+    <p>O Clube de Leitura D'Elas é responsável pelos dados tratados no aplicativo. Dúvidas, pedidos ou reclamações sobre os seus dados vão para o e-mail no fim desta página.</p>
+
+    <h3>Dados que coletamos</h3>
+    <p>Só pedimos o que o clube precisa para funcionar. Nenhum dado é vendido ou usado para anúncios.</p>
+    <div class="data-grid">
+      <div class="data-item"><dt>Cadastro</dt><dd>Nome, e-mail, telefone, data de nascimento, cidade e zona, profissão, escolaridade e, se você informar, seu Instagram.</dd></div>
+      <div class="data-item"><dt>Perfil</dt><dd>Foto de perfil, se você escolher enviar uma.</dd></div>
+      <div class="data-item"><dt>Participação</dt><dd>Grupos de leitura dos quais você faz parte, papel no grupo (participante, anfitriã, coordenadora), confirmações de presença em encontros.</dd></div>
+      <div class="data-item"><dt>Encontros</dt><dd>Fotos enviadas em encontros, textos de divulgação, indicações e avaliações de livros (nota e comentário).</dd></div>
+      <div class="data-item"><dt>Notificações</dt><dd>Um identificador técnico do aparelho (token), usado só para enviar avisos do app, como lembrete de encontro.</dd></div>
+      <div class="data-item"><dt>Uso do app</dt><dd>Pedidos de entrada em grupo, de visita a encontro, e os registros internos de quando sua conta foi criada ou alterada.</dd></div>
+    </div>
+
+    <h3>Por que tratamos esses dados</h3>
+    <p>Usamos esses dados para manter o clube funcionando do jeito que você espera: organizar grupos por cidade, mostrar quem vai a cada encontro, guardar o histórico de livros lidos e permitir que a gestão aprove novas participantes. A base legal é a execução do acordo de participação no clube e o interesse legítimo em manter esse funcionamento; onde pedimos um consentimento à parte, por exemplo para notificações, você pode retirá-lo a qualquer momento.</p>
+
+    <h3>Com quem compartilhamos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Serviço</th><th>Para quê</th><th>O que ele recebe</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>Banco de dados e login, hospedados no Brasil (São Paulo)</td><td>Todos os dados do app</td></tr>
+          <tr><td>Google Firebase</td><td>Envio de notificações push</td><td>O token do aparelho</td></tr>
+          <tr><td>Google Books</td><td>Busca de livros para indicação</td><td>O termo que você digita na busca</td></tr>
+          <tr><td>Google Places</td><td>Busca de endereço para marcar encontros</td><td>O termo que a anfitriã digita na busca</td></tr>
+          <tr><td>Resend</td><td>E-mail de aprovação de cadastro</td><td>Seu nome e e-mail</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nenhum desses serviços usa seus dados para finalidade própria; eles processam só o necessário para prestar o serviço contratado pelo clube.</p>
+
+    <h3>Por quanto tempo guardamos</h3>
+    <p>Enquanto sua conta estiver ativa. Se você excluir a conta, seguimos o que descrevemos na Parte 2 desta página.</p>
+
+    <h3>Seus direitos</h3>
+    <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode, a qualquer momento:</p>
+    <ul>
+      <li>Confirmar se tratamos dados seus e pedir uma cópia deles.</li>
+      <li>Corrigir dados incompletos ou desatualizados (pelo app, na edição de perfil).</li>
+      <li>Pedir a anonimização ou exclusão de dados desnecessários.</li>
+      <li>Excluir sua conta por completo, como explicamos na Parte 2.</li>
+      <li>Saber com quem compartilhamos seus dados.</li>
+      <li>Retirar um consentimento dado antes, sem afetar o uso anterior a essa retirada.</li>
+    </ul>
+    <p>Para exercer qualquer um desses direitos, escreva para o e-mail no fim desta página.</p>
+
+    <h3>Segurança</h3>
+    <p>O banco de dados usa controle de acesso por linha (RLS): cada participante só lê o que lhe diz respeito, e cada ação é checada no servidor, não só na tela do aplicativo. As senhas nunca ficam visíveis para a gestão do clube nem para quem desenvolve o aplicativo.</p>
+
+    <h3>Crianças e adolescentes</h3>
+    <p>O aplicativo é feito para o público adulto do clube de leitura. Se você for responsável por uma pessoa menor de idade e tiver alguma dúvida sobre o cadastro dela, escreva para o e-mail no fim desta página.</p>
+
+    <h3>Mudanças nesta política</h3>
+    <p>Se o texto mudar de forma relevante, atualizamos a data no topo desta página e, quando fizer sentido, avisamos dentro do aplicativo.</p>
+  </section>
+
+  <section id="exclusao">
+    <p class="eyebrow">Parte 2</p>
+    <h2>Excluir conta e dados</h2>
+    <p>Você pode excluir sua conta a qualquer momento, direto no aplicativo, sem precisar falar com ninguém do clube.</p>
+
+    <h3>Pelo aplicativo (o jeito mais rápido)</h3>
+    <ol class="steps">
+      <li>Abra o aplicativo e entre com sua conta.</li>
+      <li>Toque em <strong>Perfil</strong>, no menu de navegação.</li>
+      <li>Toque em <strong>Excluir conta</strong> e confirme, digitando sua senha (ou escolhendo sua conta Google, se for esse o seu caso).</li>
+    </ol>
+    <p>Se sua conta foi suspensa pela gestão do clube, ao abrir o app você vê uma tela própria de "conta inativa", com o mesmo botão de exclusão.</p>
+
+    <h3>Sem acesso ao aplicativo</h3>
+    <p>Se você desinstalou o aplicativo ou não consegue entrar, escreva para o e-mail no fim desta página, do mesmo endereço cadastrado na sua conta, pedindo a exclusão. Respondemos e concluímos em até <strong>15 dias úteis</strong>.</p>
+
+    <h3>O que acontece quando você exclui a conta</h3>
+    <div class="card">
+      <h3>Apagamos</h3>
+      <p class="tight">Nome, e-mail de contato, telefone, data de nascimento, foto de perfil, o acesso de login (você não consegue mais entrar com esse e-mail), tokens de notificação e pedidos pendentes.</p>
+    </div>
+    <div class="card">
+      <h3>Mantemos, sem o seu nome</h3>
+      <p class="tight">O histórico de encontros, presenças e avaliações de livro continua visível para o seu grupo, para não bagunçar a contagem nem o histórico de outras participantes — só que no lugar do seu nome aparece "Conta excluída". Comentários de avaliação de livro são mantidos, também sem o seu nome.</p>
+    </div>
+    <p>Essa exclusão não tem volta: depois de concluída, não é possível recuperar os dados apagados.</p>
+  </section>
+
+  <section id="diretrizes">
+    <p class="eyebrow">Parte 3</p>
+    <h2>Diretrizes da comunidade</h2>
+    <p>O Clube de Leitura D'Elas existe para aproximar pessoas pela leitura. Para que o espaço continue seguro e acolhedor, toda participante concorda em seguir estas regras ao usar o aplicativo.</p>
+
+    <h3>O que esperamos</h3>
+    <ul>
+      <li>Tratar as outras participantes com respeito, mesmo em discordância sobre um livro ou uma opinião.</li>
+      <li>Enviar, em fotos de encontro e comentários de avaliação, só conteúdo relacionado ao clube e aos livros — nada ofensivo, discriminatório, sexual, violento ou que exponha alguém sem autorização.</li>
+      <li>Usar seus próprios dados no cadastro; contas falsas ou de terceiros não são permitidas.</li>
+    </ul>
+
+    <h3>Como denunciar</h3>
+    <p>Encontrou uma foto ou um comentário fora dessas regras? Toque em <strong>Denunciar</strong>, direto na foto ou no comentário, dentro do aplicativo. Se preferir, escreva para o e-mail no fim desta página descrevendo o que viu e onde.</p>
+
+    <h3>O que acontece depois</h3>
+    <p>Toda denúncia chega para a coordenação do clube, que analisa e pode remover o conteúdo. Quem descumprir essas diretrizes de forma repetida ou grave pode ter a conta suspensa pela gestão.</p>
+  </section>
+
+  <section id="contato">
+    <p class="eyebrow">Parte 4</p>
+    <h2>Fale conosco</h2>
+    <p>Para dúvidas sobre esta política, pedidos relacionados aos seus dados, ou para pedir a exclusão da conta sem usar o aplicativo:</p>
+    <div class="contact">
+      <div>
+        <span class="label">E-mail</span>
+        <span class="value" id="contact-email">dinecosta@gmail.com</span>
+      </div>
+      <button class="copy" id="copy-btn" type="button">Copiar e-mail</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Clube de Leitura D'Elas — esta página descreve como tratamos dados dentro do aplicativo do clube.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-btn');
+  var email = document.getElementById('contact-email').textContent.trim();
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    function done(){
+      btn.textContent = 'E-mail copiado';
+      btn.dataset.copied = 'true';
+      setTimeout(function(){
+        btn.textContent = 'Copiar e-mail';
+        btn.dataset.copied = 'false';
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(function(){
+        selectEmailText();
+      });
+    } else {
+      selectEmailText();
+    }
+  });
+  function selectEmailText(){
+    var el = document.getElementById('contact-email');
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+})();
+</script>
+
+</body></html>
